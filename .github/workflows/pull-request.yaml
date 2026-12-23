@@ -1,0 +1,28 @@
+name: Pull Request
+
+on:
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build and validate snap
+    strategy:
+      matrix:
+        os: [ubuntu-26.04, ubuntu-26.04-arm]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build snap
+        uses: snapcore/action-build@v1
+
+      - name: Install snap
+        run: |
+          sudo snap install $(find . -type f -name '*.snap') --dangerous
+          snap run dprint --version
+          snap run dprint init -y
+          snap run dprint check dprint.json
