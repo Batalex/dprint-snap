@@ -18,10 +18,10 @@ jobs:
         os: [ubuntu-26.04, ubuntu-26.04-arm]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Pack snap
-        uses: canonical/craft-actions/snapcraft/pack@v1
+        uses: canonical/craft-actions/snapcraft/pack@88a0380ce7249ee4d7fc8afa3008b1f7d096f369 # v1
 
       - name: Install snap
         run: |
