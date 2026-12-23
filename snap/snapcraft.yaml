@@ -1,5 +1,6 @@
 name: dprint
 base: core26
+# renovate: datasource=github-releases depName=dprint/dprint
 version: "0.67.2"
 summary: Pluggable and configurable code formatting platform.
 description: |
