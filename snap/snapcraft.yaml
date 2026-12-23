@@ -1,0 +1,41 @@
+name: dprint
+base: core26
+version: "0.67.2"
+summary: Pluggable and configurable code formatting platform.
+description: |
+  Pluggable and configurable code formatting platform that unifies all your formatters.
+  This snap is not necessarily endorsed or officially maintained by the upstream developers.
+contact: https://github.com/batalex/dprint-snap/issues
+issues: https://github.com/batalex/dprint-snap/issues
+source-code: https://github.com/batalex/dprint-snap
+website: https://dprint.dev
+license: MIT
+
+grade: stable
+confinement: strict
+
+platforms:
+  amd64:
+  arm64:
+
+parts:
+  dprint:
+    plugin: rust
+    source: https://github.com/dprint/dprint
+    source-type: git
+    source-tag: $SNAPCRAFT_PROJECT_VERSION
+    source-depth: 1
+
+  upstream-license:
+    plugin: dump
+    source: https://raw.githubusercontent.com/dprint/dprint/$SNAPCRAFT_PROJECT_VERSION/LICENSE
+    source-type: file
+    organize:
+      LICENSE: usr/share/doc/dprint/LICENSE
+
+apps:
+  dprint:
+    command: dprint
+    plugs:
+      - home
+      - network
