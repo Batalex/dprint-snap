@@ -17,12 +17,11 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Build snap
-        uses: snapcore/action-build@v1
+      - name: Pack snap
+        uses: canonical/craft-actions/snapcraft/pack@v1
 
       - name: Install snap
         run: |
           sudo snap install $(find . -type f -name '*.snap') --dangerous
           snap run dprint --version
-          snap run dprint init -y
           snap run dprint check dprint.json
