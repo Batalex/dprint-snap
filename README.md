@@ -14,6 +14,19 @@ sudo snap install dprint
 
 ([Don't have snapd installed?](https://snapcraft.io/docs/core/install))
 
+## Confinement
+
+This snap is **strictly** [confined](https://snapcraft.io/docs/explanation/security/snap-confinement/#explanation-security-snap-confinement).
+As such, it runs in a sandbox and differs a bit from the upstream binary:
+
+- The majority of the [plugins](https://dprint.dev/plugins/) work in the sandbox as expected, but process plugins do not.
+- The global configuration and plugin cache are located in the snap user data directory (`~/snap/dprint/current/`).
+- The files to be formatted should be under the user's home directory in non-hidden locations.
+
+Some of those limitations can be avoided by calling the bin from the host with `/snap/dprint/current/dprint`, or by piping the file with the `stdin` flag as follows: `cat ~/.config/helix/languages.toml | dprint fmt --stdin toml`
+Should there be a regular need for using those workarounds, we could proceed with some changes on the snap (such as adding the `removable-media` plug to grant access to `/mnt`, for instance).
+You are welcome to open an issue to discuss this.
+
 ## How to contribute
 
 ### Reporting issues
